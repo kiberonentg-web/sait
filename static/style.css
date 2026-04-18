@@ -1,0 +1,279 @@
+/* style.css - Тема "Печеньки 🍪" для AI Киносоветчика */
+
+/* Импорт милого шрифта */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap');
+
+/* Сброс и базовые стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, #fdf8e7 0%, #f9eec1 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Декоративные печеньки на фоне (псевдоэлементы) */
+body::before {
+    content: "🍪";
+    font-size: 120px;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    opacity: 0.1;
+    pointer-events: none;
+    transform: rotate(-15deg);
+}
+
+body::after {
+    content: "🍪🍪";
+    font-size: 100px;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    opacity: 0.1;
+    pointer-events: none;
+    transform: rotate(10deg);
+}
+
+/* Главный контейнер (карточка) */
+h1, p, form, .result {
+    max-width: 700px;
+    width: 100%;
+    background: rgba(255, 248, 225, 0.9);
+    backdrop-filter: blur(2px);
+    border-radius: 60px 60px 60px 40px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 15px 35px rgba(110, 70, 30, 0.15),
+                inset 0 1px 0 rgba(255,255,240,0.8);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid rgba(210, 150, 75, 0.3);
+}
+
+h1:hover, .result:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(110, 70, 30, 0.2);
+}
+
+/* Заголовок */
+h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #7b3f00;
+    text-align: center;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, #ffffff, #fff4e0);
+    border-bottom: 5px solid #d49c3f;
+    position: relative;
+    word-break: keep-all;
+}
+
+h1::before {
+    content: "🍪";
+    font-size: 2.5rem;
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+h1::after {
+    content: "🍪";
+    font-size: 2.5rem;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Текст описания */
+p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #a5672c;
+    text-align: center;
+    background: #fff9ef;
+    border-radius: 50px;
+}
+
+/* Форма */
+form {
+    background: #fffcf0;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+textarea {
+    width: 100%;
+    font-family: 'Quicksand', monospace;
+    font-size: 1.1rem;
+    padding: 1rem;
+    border: 2px solid #f3d59b;
+    border-radius: 35px;
+    background: #ffffff;
+    resize: vertical;
+    transition: all 0.3s;
+    color: #4a2a0e;
+    font-weight: 500;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #d49c3f;
+    box-shadow: 0 0 0 4px rgba(212, 156, 63, 0.2);
+}
+
+/* Кнопка — стиль как печенька */
+button {
+    background: linear-gradient(135deg, #f7d48b, #e7b348);
+    border: none;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 0.8rem 2rem;
+    border-radius: 60px;
+    color: #562f05;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 8px 0 #a45f1c;
+    transform: translateY(-2px);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+button::before {
+    content: "🍪";
+    font-size: 1.5rem;
+}
+
+button::after {
+    content: "🍪";
+    font-size: 1.5rem;
+}
+
+button:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #a45f1c;
+    background: linear-gradient(135deg, #f9dc97, #efbc5a);
+}
+
+button:active {
+    transform: translateY(5px);
+    box-shadow: 0 2px 0 #a45f1c;
+}
+
+/* Результат рекомендации */
+.result {
+    background: linear-gradient(145deg, #fff5e6, #fffaef);
+    border-left: 12px solid #e7b348;
+    border-radius: 45px;
+    animation: fadeInUp 0.5s ease-out;
+    word-wrap: break-word;
+}
+
+.result h3 {
+    font-size: 1.8rem;
+    color: #b35f1b;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.result h3::before {
+    content: "🍪✨";
+    font-size: 1.9rem;
+}
+
+.result p {
+    background: transparent;
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-align: left;
+    padding: 0;
+    color: #633f18;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* Адаптивность */
+@media (max-width: 650px) {
+    body {
+        padding: 1rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    h1::before, h1::after {
+        font-size: 1.6rem;
+        position: static;
+        display: inline-block;
+        transform: none;
+    }
+    
+    h1::before {
+        margin-right: 8px;
+    }
+    
+    h1::after {
+        margin-left: 8px;
+    }
+    
+    button {
+        font-size: 1.1rem;
+        padding: 0.6rem 1.2rem;
+    }
+    
+    .result h3 {
+        font-size: 1.4rem;
+    }
+}
+
+/* Анимация появления */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Дополнительная вкуснятина для ссылок, если появятся */
+a {
+    color: #c2782b;
+    text-decoration: none;
+    border-bottom: 1px dashed #e7b348;
+}
+
+a:hover {
+    color: #8b4c14;
+    border-bottom-style: solid;
+}
+
+/* Полоска-печенька для разделения (если нужно) */
+hr {
+    border: none;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, #e7b348, #e7b348 15px, #f7d48b 15px, #f7d48b 30px);
+    margin: 1rem 0;
+    border-radius: 5px;
+}
